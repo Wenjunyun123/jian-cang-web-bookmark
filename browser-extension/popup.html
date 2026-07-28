@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>收藏到简藏</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <span class="mark">简</span>
+    <div>
+      <strong>收藏当前文章</strong>
+      <small>正文只发送到本机简藏</small>
+    </div>
+  </header>
+  <label for="tags">标签（可选）</label>
+  <input id="tags" placeholder="阅读, 微信" autocomplete="off" spellcheck="false" maxlength="200">
+  <button id="collect" type="button">提取并收藏</button>
+  <button id="open" class="secondary" type="button" hidden>在简藏中打开</button>
+  <p id="status" role="status" aria-live="polite">请先确认简藏正在本机 3000 端口运行。</p>
+  <script src="popup.js"></script>
+</body>
+</html>

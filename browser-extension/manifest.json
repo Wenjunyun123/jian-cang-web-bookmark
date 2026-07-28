@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "简藏 · 浏览器辅助收藏",
+  "version": "1.0.0",
+  "description": "把当前浏览器中已经显示的文章正文保存到本机简藏。",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:3000/*",
+    "http://localhost:3000/*"
+  ],
+  "action": {
+    "default_title": "收藏当前文章到简藏",
+    "default_popup": "popup.html"
+  }
+}

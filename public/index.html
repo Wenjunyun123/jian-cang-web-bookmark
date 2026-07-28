@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="简藏，一个本地优先的极简网址收藏夹">
+  <title>简藏 · 把值得重读的，留在手边</title>
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-view="home">
+  <canvas id="particle-field" aria-hidden="true"></canvas>
+
+  <header class="app-header">
+    <a class="brand" href="#/home" aria-label="返回简藏首页">
+      <img src="/logo.png" alt="" width="36" height="36">
+      <span class="brand-name">简藏</span>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-line">把值得重读的，留在手边</span>
+    </a>
+    <nav class="top-nav" aria-label="主要导航">
+      <a href="#/home">收藏链接</a>
+      <a href="#/library">收藏库</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home-view" class="view home-view" aria-label="收藏网址">
+      <div class="capture-shell">
+        <div class="capture-row">
+          <form id="capture-form" class="capture-form">
+            <label class="sr-only" for="url">网页 URL</label>
+            <input
+              id="url"
+              name="url"
+              type="url"
+              required
+              placeholder="https://example.com/article"
+              autocomplete="url"
+              inputmode="url"
+            >
+            <button type="submit">收藏</button>
+          </form>
+          <a class="library-shortcut" href="#/library" aria-label="打开收藏库" title="收藏库">
+            <img src="/logo.png" alt="">
+          </a>
+        </div>
+        <p class="capture-note">收藏后自动进入收藏库</p>
+        <p id="capture-message" class="message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="library-view" class="view page-view" aria-labelledby="library-title" hidden>
+      <div class="page-heading">
+        <div>
+          <p class="section-label">LIBRARY</p>
+          <h1 id="library-title">收藏库</h1>
+          <p class="page-description">找回那些值得再读一次的内容。</p>
+        </div>
+        <a class="quiet-action" href="#/home">收藏新链接</a>
+      </div>
+
+      <div class="library-tools">
+        <div class="search-wrap">
+          <label class="sr-only" for="search">搜索收藏</label>
+          <input id="search" type="search" placeholder="搜索标题、正文或网址">
+        </div>
+        <p id="result-count" class="result-count"></p>
+      </div>
+
+      <div class="filter-row" aria-label="标签筛选">
+        <button id="clear-filter" class="tag-filter active" type="button">全部</button>
+        <div id="tag-filters" class="tag-filters"></div>
+      </div>
+
+      <p id="library-message" class="library-message" role="status" aria-live="polite"></p>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <h2>收藏库还是空的</h2>
+        <p>回到首页粘贴一个网址，第一条收藏就会出现在这里。</p>
+        <a class="quiet-action" href="#/home">去收藏</a>
+      </div>
+
+      <div id="bookmark-list" class="bookmark-list" aria-label="收藏列表"></div>
+    </section>
+
+    <section id="article-view" class="view article-view" aria-labelledby="article-title" hidden>
+      <a class="back-link" href="#/library">返回收藏库</a>
+
+      <div class="article-header">
+        <div class="article-heading">
+          <p id="article-meta" class="article-meta"></p>
+          <h1 id="article-title">未命名收藏</h1>
+          <a id="article-source" class="article-source" href="#" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+        <div class="article-actions">
+          <a id="open-source" class="quiet-action" href="#" target="_blank" rel="noopener noreferrer">打开原文</a>
+          <a id="download-markdown" class="quiet-action" href="#">下载 Markdown</a>
+          <button id="refetch" class="quiet-action" type="button">重新抓取</button>
+          <button id="delete" class="quiet-action danger" type="button">删除</button>
+        </div>
+      </div>
+
+      <div id="article-status" class="status-error" hidden></div>
+
+      <div class="article-tabs" role="tablist" aria-label="文章视图">
+        <button id="read-tab" class="article-tab active" type="button" role="tab" aria-selected="true">阅读</button>
+        <button id="edit-tab" class="article-tab" type="button" role="tab" aria-selected="false">编辑 Markdown</button>
+      </div>
+
+      <article id="reading-panel" class="reading-panel" role="tabpanel">
+        <pre id="article-markdown"></pre>
+      </article>
+
+      <form id="edit-form" class="edit-form" role="tabpanel" hidden>
+        <label>
+          <span>标题</span>
+          <input id="edit-title" name="title" required>
+        </label>
+        <label>
+          <span>标签</span>
+          <input id="edit-tags" name="tags" placeholder="例如：阅读, 产品" autocomplete="off" maxlength="200">
+        </label>
+        <label>
+          <span>Markdown 正文</span>
+          <textarea id="edit-markdown" name="markdown" placeholder="在这里补充或修改正文"></textarea>
+        </label>
+        <div class="save-row">
+          <button class="save-button" type="submit">保存修改</button>
+          <span id="saved-note" class="saved-note" role="status"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <template id="bookmark-template">
+    <button class="bookmark-row" type="button">
+      <span class="bookmark-main">
+        <span class="bookmark-title"></span>
+        <span class="bookmark-excerpt"></span>
+      </span>
+      <span class="bookmark-side">
+        <span class="bookmark-meta"></span>
+        <span class="bookmark-state"></span>
+      </span>
+    </button>
+  </template>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

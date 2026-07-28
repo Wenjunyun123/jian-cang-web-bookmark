@@ -1,0 +1,31 @@
+:root {
+  color: #25251f;
+  background: #f5f1e8;
+  font: 14px/1.5 "Microsoft YaHei", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { width: 330px; margin: 0; padding: 18px; }
+header { display: flex; align-items: center; gap: 11px; margin-bottom: 18px; }
+.mark {
+  display: grid; place-items: center; width: 38px; height: 38px;
+  color: #f5f1e8; background: #25251f; border-radius: 3px;
+  font: 23px serif;
+}
+header strong, header small { display: block; }
+header small { margin-top: 2px; color: #77736a; font-size: 11px; }
+label { display: block; margin-bottom: 6px; color: #666259; font-size: 12px; }
+input {
+  width: 100%; padding: 10px 11px; border: 1px solid #d8d1c4;
+  background: #fffdf8; outline: none;
+}
+input:focus { border-color: #d85d3f; }
+button {
+  width: 100%; margin-top: 10px; padding: 10px 12px;
+  border: 0; border-radius: 2px; color: white; background: #d85d3f;
+  font-weight: 700; cursor: pointer;
+}
+button:disabled { opacity: .55; cursor: wait; }
+button.secondary { color: #25251f; background: transparent; border: 1px solid #bdb5a8; }
+#status { min-height: 40px; margin: 12px 0 0; color: #706c63; font-size: 12px; }
+#status.error { color: #a53b29; }
+#status.success { color: #557052; }
